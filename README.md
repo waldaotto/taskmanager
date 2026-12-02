@@ -313,7 +313,7 @@ http://taskmanager
 - [X] Login e logout.
 - [X] Isolamento de dados por usuário.
 - [X] Confirmação de endereço de e-mail.
-- [ ] Recuperação de senha.
+- [X] Recuperação de senha.
 
 ### Gerenciamento de tarefas
 
@@ -331,8 +331,8 @@ http://taskmanager
 - [X] Interface da agenda.
 - [X] Layout compartilhado e navegação.
 - [X] Painel completo de gerenciamento de tarefas.
-- [ ] Calendário interativo.
-- [ ] Gerenciamento de tarefas por calendário.
+- [X] Calendário interativo.
+- [X] Gerenciamento de tarefas por calendário.
 
 ## 📌 Status
 
