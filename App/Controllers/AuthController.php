@@ -4,6 +4,7 @@ use App\Core\Controller;
 use App\Core\ErrorHandler;
 use App\Services\AuthService;
 use Exception;
+use FFI\Exception as FFIException;
 use InvalidArgumentException;
 
 final class AuthController extends Controller 
@@ -139,5 +140,85 @@ final class AuthController extends Controller
         }catch(Exception $e){
             self::handler(500,$e->getMessage());
         }
+    }
+
+    public function index_recuperar(array $data = [])
+    {
+        if (!empty($_SESSION["user_id_login"])){
+            $this->redirect('app');
+
+        }
+
+        $this->view('auth\\recuperar',$data);
+    }
+
+    public function start_recuperar(){
+        $email = !empty($_POST['email']) ? $_POST['email'] : '';
+         
+        if(!$email){
+            $this->index_recuperar(['message'=>'Campos vazios']);
+        }
+
+        try{
+            $this->service->start_recuperar($email);
+        }
+        catch (InvalidArgumentException $e){
+            $this->index_recuperar(['message'=>$e->getMessage()]);
+        }
+
+        $this->index_recuperar_code();
+    }
+
+    public function index_recuperar_code(array $data = [])
+    {
+        if (!empty($_SESSION["user_id_login"])){
+            $this->redirect('app');
+
+        }
+
+        $this->view('auth\\verifycode',$data);
+    }
+
+    public function index_recuperar_novasenha(array $data = [])
+    {
+        if (!empty($_SESSION["user_id_login"])){
+            $this->redirect('app');
+
+        }
+
+        $this->view('auth\\novasenha',$data);
+    }
+
+    public function end_recuperar(){
+        $code = !empty($_POST['code']) ? $_POST['code'] : '';
+        if(!$code){
+            $this->index_recuperar(['message'=>'Campos vazios']);
+        }
+
+        try{
+            if (!$this->service->validar_code_recuperar($code)){
+                $this->index_recuperar_code(['message'=>'Código invalido!']);
+            }
+            else{
+                $this->index_recuperar_novasenha();
+            }
+
+        }
+        catch(Exception $e){
+            self::handler(500,$e->getMessage());
+        }
+
+        
+    }
+
+    public function alterar_senha(){
+        $novasenha = !empty($_POST['senha']) ? $_POST['senha'] : '';
+        $email = $_SESSION['recuperar_email'];
+
+        if(!$this->service->alterar_senha($email,$novasenha)){
+            self::handler(500,'Erro ao atualizar senha');
+        }
+
+        $this->redirect('auth');
     }
 }

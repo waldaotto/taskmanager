@@ -18,6 +18,8 @@ final class Router
                 '/tarefas' => fn() =>  self::load('TarefasController',"index"),
                 '/agenda' => fn() =>  self::load('AgendaController',"index"),
                 '/logout' => fn() =>  self::load('AuthController',"logout"),
+                "/auth/recuperar" => fn() => self::load('AuthController','index_recuperar'),
+                "/auth/recuperar/c" => fn() => self::load('AuthController','index_recuperar_code'),
                 
             ],
 
@@ -28,6 +30,9 @@ final class Router
                 '/tarefas/editar' => fn() =>  self::load('TarefasController',"atualizar_tarefa"),
                 '/tarefas/excluir' => fn() =>  self::load('TarefasController',"deletar_tarefa"),
                 '/tarefas/concluir' => fn() =>  self::load('TarefasController',"concluir_tarefa"),
+                "/auth/recuperar" => fn() => self::load('AuthController','start_recuperar'),
+                "/auth/recuperar/c" => fn() => self::load('AuthController','end_recuperar'),
+                "/auth/recuperar/h" => fn() => self::load('AuthController','alterar_senha'),
             ]
         ];
     }
@@ -91,7 +96,14 @@ final class Router
 
             // VERIFICAÇÃO DE LOGIN
             // Nao logado redireciona qualquer tela para a home
-            if (empty($_SESSION["user_id_login"]) && $uri != '/auth' && $uri != '/auth/cadastro')
+            if (empty($_SESSION["user_id_login"]) && 
+            $uri != '/auth' && 
+            $uri != '/auth/cadastro' &&
+            $uri != '/auth/recuperar' &&
+            $uri != '/auth/recuperar/c' &&
+            $uri != '/auth/recuperar/h' 
+
+            )
             {   
                 return $routes['get']['/']();
             }

@@ -23,6 +23,8 @@
                     <input type="submit" value="Acessar">
                 </form>
                 <span>Não possuí uma conta? </span><a href="auth/cadastro"> Cadastre-se</a>
+                <br>
+                <span><a href="auth/recuperar"> Esqueci minha senha</a></span>
             </div>
             <?php if (!empty($message)): ?>
             <div class="message-login">

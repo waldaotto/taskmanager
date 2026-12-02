@@ -312,7 +312,7 @@ http://taskmanager
 - [X] Cadastro de usuários.
 - [X] Login e logout.
 - [X] Isolamento de dados por usuário.
-- [ ] Confirmação de endereço de e-mail.
+- [X] Confirmação de endereço de e-mail.
 - [ ] Recuperação de senha.
 
 ### Gerenciamento de tarefas
