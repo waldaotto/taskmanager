@@ -229,6 +229,8 @@ PORT=3306
 DB=taskmanager
 USER=root
 PASSWORD=
+EMAIL_USER=email@gmail.com
+EMAIL_PASS=senha_de_app
 ```
 
 Ajuste os valores conforme a configuração do seu ambiente.
@@ -313,7 +315,7 @@ http://taskmanager
 - [X] Login e logout.
 - [X] Isolamento de dados por usuário.
 - [X] Confirmação de endereço de e-mail.
-- [X] Recuperação de senha.
+- [X] Recuperação de senha por e-mail.
 
 ### Gerenciamento de tarefas
 
